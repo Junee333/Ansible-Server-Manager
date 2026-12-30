@@ -1,0 +1,18 @@
+
+---
+- name: Monitor disk usage on managed servers
+  hosts: managed_servers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Collect filesystem disk usage
+      ansible.builtin.command: df -P
+      register: disk_output
+      changed_when: false
+
+    - name: Check filesystems reaching 90 percent usage
+      ansible.builtin.debug:
+        msg: "WARNING: {{ inventory_hostname }} - {{ item.split()[5] }} is at {{ item.split()[4] }} usage"
+      loop: "{{ disk_output.stdout_lines[1:] }}"
+      when: (item.split()[4] | regex_replace('%', '') | int) >= 90

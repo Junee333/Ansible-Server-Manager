@@ -1,0 +1,33 @@
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# SSH credentials
+*.pem
+*.ppk
+id_rsa
+id_ed25519
+
+# Logs
+logs/
+*.log
+
+# Build output
+dist/
+coverage/
+
+# Editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
